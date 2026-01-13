@@ -1,0 +1,159 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - MakeChef</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                  url("{% static 'images/explore-bg.jpg' %}") no-repeat center center;
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .signup-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 25px;
+      padding: 50px 40px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .signup-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 25px 70px rgba(0,0,0,0.7);
+    }
+
+    .signup-card h2 {
+      color: #fff;
+      font-weight: 900;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    .signup-card input {
+      width: 100%;
+      padding: 15px 20px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 35px;
+      font-size: 1rem;
+      font-weight: 600;
+      outline: none;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #000;
+      transition: all 0.3s ease;
+    }
+
+    .signup-card input:focus {
+      background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+      box-shadow: 0 0 15px rgba(255, 152, 0, 0.7);
+      color: #fff;
+    }
+
+    .signup-card .btn {
+      width: 100%;
+      padding: 15px 0;
+      border-radius: 35px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, #ff9800, #ff5722);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .signup-card .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+      background: linear-gradient(135deg, #ff5722, #ff9800);
+    }
+
+    .signup-card p {
+      color: #fff;
+      margin-top: 20px;
+      font-size: 1rem;
+    }
+
+    .signup-card p a {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: underline;
+      transition: color 0.3s;
+    }
+
+    .signup-card p a:hover {
+      color: #ffeb3b;
+    }
+
+    .text-danger {
+      text-align: left;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="signup-card">
+    <h2>Sign Up</h2>
+
+    <!-- Hidden dummy inputs to block browser autofill -->
+    <input type="text" style="display:none">
+    <input type="password" style="display:none">
+
+    <form method="post" autocomplete="off">
+      {% csrf_token %}
+
+      <input
+        type="email"
+        name="email"
+        placeholder="Enter Email"
+        autocomplete="off"
+        required
+      >
+
+      <input
+        type="password"
+        name="password"
+        placeholder="Enter Password"
+        autocomplete="new-password"
+        required
+      >
+
+      <button type="submit" class="btn">Sign Up</button>
+    </form>
+
+    <p>
+      Already have an account?
+      <a href="{% url 'accounts:login' %}">Login</a>
+    </p>
+
+    {% if messages %}
+      <ul class="text-danger mt-2">
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+
+</body>
+</html>

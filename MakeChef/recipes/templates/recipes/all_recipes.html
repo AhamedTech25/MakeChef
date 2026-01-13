@@ -1,0 +1,49 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+<div class="container py-5">
+  <h2 class="mb-4 text-white text-center">All Recipes</h2>
+
+  <div class="row g-4 justify-content-center">
+    {% for recipe in recipes %}
+    <div class="col-md-4 col-sm-6">
+      <div
+        class="card text-center"
+        style="
+          background: rgba(255, 255, 255, 0.18);
+          backdrop-filter: blur(8px);
+          border-radius: 20px;
+        "
+      >
+        {% if recipe.image %}
+        <img
+          src="{{ recipe.image.url }}"
+          class="card-img-top"
+          alt="{{ recipe.name }}"
+          style="height: 250px; object-fit: cover; border-radius: 20px 20px 0 0"
+        />
+        {% else %}
+        <img
+          src="{% static 'images/default-food.jpg' %}"
+          class="card-img-top"
+          alt="{{ recipe.name }}"
+          style="height: 250px; object-fit: cover; border-radius: 20px 20px 0 0"
+        />
+        {% endif %}
+        <div class="card-body text-white">
+          <h5 class="card-title">{{ recipe.name }}</h5>
+          <p class="card-text">{{ recipe.description|truncatewords:20 }}</p>
+          <p class="mb-1">Calories: {{ recipe.calories }} kcal</p>
+          <p>Protein: {{ recipe.protein }} g</p>
+          <a
+            href="{% url 'recipes:recipe_details' recipe.id %}"
+            class="btn btn-light mt-2"
+            >View Recipe</a
+          >
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-white text-center">No recipes found.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+  .result-bg {
+    width: 100%;
+    min-height: calc(100vh - 150px);
+    background:
+      linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+      url("{% static 'images/explore-bg.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    padding: 100px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .result-card {
+    background: rgba(255,255,255,0.18);
+    border-radius: 22px;
+    padding: 45px 35px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+    color: #fff;
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .food-card {
+    background: rgba(255,255,255,0.25);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 15px;
+  }
+
+  .btn-light {
+    border-radius: 30px;
+    font-weight: 600;
+  }
+</style>
+
+<div class="result-bg">
+  <div class="result-card">
+
+    <h3 class="text-center fw-bold mb-4">Your Daily Calories</h3>
+
+    <h2 class="text-center text-warning mb-4">
+      {{ daily_calories }} kcal / day
+    </h2>
+
+    <h4 class="mb-3">Recommended Foods</h4>
+
+    {% for recipe in recipes %}
+      <div class="food-card">
+        <h5>{{ recipe.name }}</h5>
+        <p class="mb-1">Calories: {{ recipe.calories }} kcal</p>
+        <p class="mb-0">Protein: {{ recipe.protein }} g</p>
+      </div>
+    {% empty %}
+      <p>No suitable recipes found.</p>
+    {% endfor %}
+
+    <div class="text-center mt-4">
+      <a href="{% url 'dietplan:form' %}" class="btn btn-light">
+        Calculate Again
+      </a>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

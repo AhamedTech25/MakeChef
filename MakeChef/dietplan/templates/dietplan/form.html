@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  .diet-bg {
+    width: 100%;
+    min-height: calc(100vh - 150px);
+    background:
+      linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+      url("{% static 'images/explore-bg.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+  }
+
+  .diet-card {
+    background: rgba(255,255,255,0.22);
+    border-radius: 26px;
+    padding: 60px 50px;
+    min-height: 550px;
+    max-width: 550px; /* card sennatha */
+    width: 100%;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .diet-card label {
+    font-weight: 600;
+  }
+
+  .diet-card input,
+  .diet-card select {
+    border-radius: 30px;
+    padding: 12px 18px;
+    width: 100%;
+    margin-bottom: 15px;
+  }
+
+  .diet-card button {
+    padding: 12px 40px;
+    border-radius: 30px;
+    font-weight: 600;
+  }
+</style>
+
+<div class="diet-bg">
+  <div class="diet-card">
+    <h3 class="text-center mb-4 fw-bold">Diet Planner</h3>
+
+    <form method="post" action="{% url 'dietplan:result' %}">
+      {% csrf_token %}
+      <label>Age</label>
+      <input type="number" name="age" class="form-control" required>
+
+      <label>Height (cm)</label>
+      <input type="number" name="height" class="form-control" required>
+
+      <label>Weight (kg)</label>
+      <input type="number" name="weight" class="form-control" required>
+
+      <label>Gender</label>
+      <select name="gender" class="form-control" required>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+
+      <label>Goal</label>
+      <select name="goal" class="form-control" required>
+        <option value="loss">Weight Loss</option>
+        <option value="gain">Weight Gain</option>
+        <option value="maintain">Maintain</option>
+      </select>
+
+      <div class="text-center mt-3">
+        <button type="submit" class="btn btn-light">Calculate Calories</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

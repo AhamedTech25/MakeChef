@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+  /* SAFETY */
+  * {
+    box-sizing: border-box;
+  }
+
+  /* HOME BACKGROUND */
+  .home-bg {
+    width: 100%;
+    background:
+      linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+      url("{% static 'images/explore-bg.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    padding: 100px 20px 100px;
+  }
+
+  /* TITLE */
+  .home-title {
+    color: #fff;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 50px;
+    letter-spacing: 1px;
+  }
+
+  /* CARD DESIGN */
+  .home-card {
+    background: rgba(255,255,255,0.18);
+    border-radius: 22px;
+    padding: 45px 30px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .home-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+  }
+
+  .home-card h4 {
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .home-card .btn {
+    padding: 12px 32px;
+    border-radius: 30px;
+    font-weight: 600;
+  }
+</style>
+
+<div class="home-bg">
+
+  <h2 class="home-title">Explore Recipes</h2>
+
+  <div class="container">
+    <div class="row justify-content-center gy-4">
+
+      {% for cat in categories %}
+        {% if cat.id %}  {# 🔥 Safety check to prevent NoReverseMatch #}
+          <div class="col-md-4 col-sm-6">
+            <div class="home-card text-center">
+              <h4>{{ cat.name }}</h4>
+              <a href="{% url 'recipes:category' cat.id %}" class="btn btn-light">
+                View Recipes
+              </a>
+            </div>
+          </div>
+        {% endif %}
+      {% empty %}
+        <p class="text-center text-white">No categories found. Please add categories in admin.</p>
+      {% endfor %}
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+  <h2 class="mb-4 text-white text-center">Diet Plan</h2>
+
+  <!-- User input form -->
+  <form method="get" class="mb-5 text-center">
+    <label class="text-white me-2">Goal:</label>
+    <select name="goal" class="me-3">
+      <option value="loss">Weight Loss</option>
+      <option value="gain">Weight Gain</option>
+      <option value="neutral">Neutral</option>
+    </select>
+
+    <label class="text-white me-2">Persons:</label>
+    <input type="number" name="persons" value="1" min="1" class="me-3">
+
+    <button type="submit" class="btn btn-light">Show Plan</button>
+  </form>
+
+  <!-- Recipes display -->
+  <div class="row g-4 justify-content-center">
+    {% for item in recipes %}
+      <div class="col-md-4 col-sm-6">
+        <div class="card text-center" style="background: rgba(255,255,255,0.18); backdrop-filter: blur(8px); border-radius: 20px;">
+          {% if item.recipe.image %}
+            <img src="{{ item.recipe.image.url }}" class="card-img-top" alt="{{ item.recipe.name }}">
+          {% endif %}
+          <div class="card-body text-white">
+            <h5 class="card-title">{{ item.recipe.name }}</h5>
+            <p class="mb-1">Calories: {{ item.recipe.calories }} kcal</p>
+            <p>Protein: {{ item.recipe.protein }} g</p>
+            <h6>Ingredients (scaled):</h6>
+            <ul class="text-start">
+              {% for ing in item.ingredients %}
+                <li>{{ ing.name }} - {{ ing.quantity }} {{ ing.unit }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-white text-center">No recipes found for this goal.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

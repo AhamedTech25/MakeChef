@@ -1,0 +1,91 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+
+<style>
+  body {
+    background-color: #000;
+  }
+
+  /* RECIPES TITLE - outside cards, top-left */
+  .recipes-title {
+    color: #fff;
+    font-weight: 800;
+    text-align: left;
+    margin-bottom: 20px;
+    font-size: 32px;
+    letter-spacing: 1px;
+  }
+
+  /* Cards container */
+  .recipes-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px; /* spacing between cards */
+    align-items: flex-start; /* top aligned */
+  }
+
+  /* Card */
+  .recipe-card {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .recipe-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+  }
+
+  /* Card image */
+  .recipe-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+
+  /* Card content */
+  .card-content {
+    padding: 15px;
+  }
+
+  .card-content .btn {
+    border-radius: 30px;
+    padding: 6px 20px;
+    font-weight: 600;
+  }
+</style>
+
+<div class="container mt-4">
+  <!-- Recipes name outside cards, top-left -->
+  <h2 class="recipes-title">{{ category_name }} Recipes</h2>
+
+  <!-- Recipes cards -->
+  <div class="recipes-row">
+    {% for recipe in recipes %}
+    <div class="recipe-card">
+      {% if recipe.image_exists %}
+      <img src="{{ recipe.image.url }}" alt="{{ recipe.name }}" />
+      {% else %}
+      <img src="{% static 'images/idli.jpg' %}" alt="Recipe" />
+      {% endif %}
+
+      <div class="card-content">
+        <a
+          href="{% url 'recipes:recipe_details' recipe.id %}"
+          class="btn btn-light"
+        >
+          View Recipe
+        </a>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-white text-left">No recipes found.</p>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

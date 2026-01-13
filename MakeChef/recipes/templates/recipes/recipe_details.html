@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  body {
+    background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+      url("{% if recipe.category.background_image %}{{ recipe.category.background_image.url }}{% else %}{% static 'images/default-bg.jpg' %}{% endif %}");
+    background-size: cover;
+    background-position: center;
+    overflow-y: auto;
+  }
+
+  .recipe-wrapper {
+    background: rgba(0, 0, 0, 0.55);
+    border-radius: 25px;
+    padding: 40px;
+    margin: 40px 0;
+  }
+
+  .recipe-title {
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+  }
+
+  .recipe-desc {
+    color: #ddd;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+  }
+
+  .recipe-image {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  h4 {
+    color: #fff;
+    margin-top: 30px;
+    font-weight: 700;
+  }
+
+  ul,
+  ol {
+    color: #eee;
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 8px;
+    font-size: 1rem;
+  }
+
+  /* 🔥 CALCULATOR DESIGN */
+  .scale-form {
+    margin: 20px 0;
+  }
+
+  .scale-form .input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 14px 18px;
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    width: fit-content;
+  }
+
+  .scale-form input {
+    width: 90px;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  .scale-form button {
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #ff9800, #ff5722);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .scale-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 87, 34, 0.6);
+  }
+</style>
+
+<div class="container">
+  <div class="recipe-wrapper">
+    <div class="row align-items-start">
+
+      <!-- LEFT IMAGE -->
+      <div class="col-md-6 mb-4">
+        {% if recipe.image_exists %}
+          <img src="{{ recipe.image.url }}" class="recipe-image" alt="{{ recipe.name }}">
+        {% else %}
+          <img src="{% static 'images/default-food.jpg' %}" class="recipe-image" alt="No image">
+        {% endif %}
+      </div>
+
+      <!-- RIGHT CONTENT -->
+      <div class="col-md-6">
+        <h2 class="recipe-title">{{ recipe.name }}</h2>
+        <p class="recipe-desc">{{ recipe.description }}</p>
+
+        <!-- CALCULATOR -->
+        <h4>For how many people?</h4>
+        <form method="get" class="scale-form">
+          <div class="input-group">
+            <input
+              type="number"
+              name="persons"
+              min="1"
+              value="{{ user_persons|default:1 }}"
+              required
+            />
+            <button type="submit">Calculate</button>
+          </div>
+        </form>
+
+        <!-- INGREDIENTS -->
+        <h4>Ingredients</h4>
+        <ul>
+          {% for ingredient in ingredients %}
+            <li>
+              {{ ingredient.name }} – {{ ingredient.quantity }} {{ ingredient.unit }}
+            </li>
+          {% empty %}
+            <li>No ingredients added yet.</li>
+          {% endfor %}
+        </ul>
+
+        <!-- NUTRITION -->
+        <h4>Nutrition (approx.)</h4>
+        <ul>
+          <li>Calories: {{ final_calories }} kcal</li>
+          <li>Protein: {{ final_protein }} g</li>
+          <li>Carbs: {{ final_carbs }} g</li>
+          <li>Fat: {{ final_fat }} g</li>
+        </ul>
+
+        <!-- STEPS -->
+        <h4>Steps</h4>
+        <ol>
+          {% for step in recipe.steps.all %}
+            <li>{{ step.description }}</li>
+          {% empty %}
+            <li>No steps added yet.</li>
+          {% endfor %}
+        </ol>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
